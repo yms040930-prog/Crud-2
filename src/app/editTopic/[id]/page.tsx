@@ -1,4 +1,4 @@
-import EditTopicForm from '@/app/components/EditTopicForm'
+import EditTopicForm from '@/components/EditTopicForm'
 import React from 'react'
 const apiUrl = process.env.API_URL
 
@@ -8,7 +8,7 @@ const getTopicById = async (id: string) => {
       cache: 'no-store',
     })
     if (!res.ok) {
-      throw new Error('Topic을 읽어오지 못했습니다')
+      throw new Error('Failed to fetch topic')
     }
     return res.json()
   } catch (error) {

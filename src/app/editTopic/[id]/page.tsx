@@ -1,5 +1,8 @@
+import { auth } from '@/auth'
 import EditTopicForm from '@/components/EditTopicForm'
+import { redirect } from 'next/navigation'
 import React from 'react'
+
 const apiUrl = process.env.API_URL
 
 const getTopicById = async (id: string) => {
@@ -16,14 +19,18 @@ const getTopicById = async (id: string) => {
   }
 }
 
-export default async function EditTopic({
+export default async function EditTopicPage({
   params,
 }: {
   params: { id: string }
 }) {
-  const { id } = params
+  const session = await auth()
+  if (!session) {
+    redirect('/login')
+  }
+
+  const { id } = await params
   const { topic } = await getTopicById(id)
   const { title, description } = topic
-
   return <EditTopicForm id={id} title={title} description={description} />
 }
